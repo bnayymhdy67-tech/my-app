@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-<head>
+<head><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>پراسپکت ۱ – تمرین انگلیسی هفتم</title>
@@ -151,6 +152,9 @@ function fin(){
  $.innerHTML=`<div class="main ctr"><div class="em">🎉</div><h2>درس تمام شد!</h2><div class="big" style="color:var(--y)">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><p class="sub">+${xp} امتیاز ⭐ · ${S.streak} روز پیاپی 🔥</p><button class="btn" onclick="home()">ادامه</button><button class="btn bad" onclick="go(${L.i})">تمرین دوباره</button></div>`;
 }
 home();
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+}
 </script>
 </body>
 </html>
