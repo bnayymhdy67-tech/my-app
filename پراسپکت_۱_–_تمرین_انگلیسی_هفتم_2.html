@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>پراسپکت ۱ – تمرین انگلیسی هفتم</title>
+<meta name="claude:search" content="A Duolingo-style practice game for the Iranian 7th grade English textbook Prospect 1. Learners finish short lessons with multiple choice, typing, sentence building and dialogue questions, and earn stars, XP, hearts and streaks. Works like a vocabulary and conversation trainer in Persian.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f7f7;--card:#fff;--tx:#3c3c3c;--mu:#777;--bd:#e5e5e5;--g:#58cc02;--gd:#46a302;--b:#1cb0f6;--r:#ff4b4b;--rd:#ea2b2b;--y:#ffc800;--gl:#d7ffb8;--rl:#ffdfe0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131f24;--card:#1f2c33;--tx:#e8eef0;--mu:#8fa3ab;--bd:#37464f;--gl:#1c3a12;--rl:#40191b}}
+:root[data-theme="dark"]{--bg:#131f24;--card:#1f2c33;--tx:#e8eef0;--mu:#8fa3ab;--bd:#37464f;--gl:#1c3a12;--rl:#40191b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif}
+#app{height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+.hd,.top{display:flex;align-items:center;gap:12px;padding:12px 16px}.hd b{flex:1;font-size:20px}
+.main{flex:1;overflow:auto;padding:4px 16px 16px}.sub{color:var(--mu);margin:4px 0}
+.unit{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;padding:14px;background:var(--card);border:2px solid var(--bd);border-bottom:5px solid var(--c);border-radius:16px;text-align:start}
+.ic{font-size:30px}.ut{flex:1;display:flex;flex-direction:column}.ut small{color:var(--mu)}.st{color:var(--y);letter-spacing:2px}
+.pb{flex:1;height:14px;background:var(--bd);border-radius:9px;overflow:hidden}.pb i{display:block;height:100%;background:var(--g);transition:width .3s}
+.x{background:none;border:0;font-size:22px}
+h2{font-size:20px;margin:12px 0}
+.big{font-size:26px;font-weight:800;text-align:center;margin:14px 0;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.em{font-size:46px}
+.sp{border:2px solid var(--bd);background:var(--card);border-radius:12px;padding:6px 10px}
+.opt{display:block;width:100%;margin:8px 0;padding:14px;font-size:18px;background:var(--card);border:2px solid var(--bd);border-bottom-width:4px;border-radius:14px;text-align:center}
+.opt.sel{border-color:var(--b);background:rgba(28,176,246,.15)}.opt.ok{border-color:var(--g);background:var(--gl)}.opt.bad{border-color:var(--r);background:var(--rl)}
+.tile{display:inline-block;margin:4px;padding:10px 14px;font-size:18px;background:var(--card);border:2px solid var(--bd);border-bottom-width:4px;border-radius:12px}.ghost{opacity:.3}
+.ans{min-height:64px;border-top:2px solid var(--bd);border-bottom:2px solid var(--bd);padding:6px 0;margin-bottom:12px}
+input{width:100%;font-size:20px;padding:14px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--tx)}
+.ft{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:2px solid var(--bd)}.ft>div{flex:1}.ft.ok{background:var(--gl)}.ft.bad{background:var(--rl)}
+.btn{background:var(--g);color:#fff;border:0;border-bottom:4px solid var(--gd);border-radius:14px;padding:13px 24px;font-weight:700;font-size:17px}
+.ft:not(.ok):not(.bad) .btn{width:100%}.btn:disabled{background:var(--bd);border-color:var(--bd);color:var(--mu)}.btn.bad{background:var(--r);border-bottom-color:var(--rd)}
+.ctr{text-align:center;padding-top:40px}.ctr .em{font-size:80px}.ctr .btn{display:block;width:100%;margin:10px 0}
+.lnk{background:none;border:0;color:var(--mu);margin:12px auto;display:block;font-size:13px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const D=[
+{id:'w',t:'Welcome',fa:'خوش آمدید: وسایل کلاس، اعداد، رنگ‌ها',ic:'👋',c:'#a58bd0',
+v:'door|در|🚪;desk|میز تحریر|🗄️;chair|صندلی|💺;blackboard|تخته سیاه|🖍️;pen|خودکار|🖊️;pencil|مداد|✏️;book|کتاب|📕;notebook|دفتر|📒;ruler|خط‌کش|📏;eraser|پاک‌کن|🧽;bag|کیف|👜;school|مدرسه|🏫;one|یک|1️⃣;two|دو|2️⃣;three|سه|3️⃣;four|چهار|4️⃣;five|پنج|5️⃣;six|شش|6️⃣;seven|هفت|7️⃣;eight|هشت|8️⃣;nine|نه|9️⃣;ten|ده|🔟;red|قرمز|🟥;blue|آبی|🟦;green|سبز|🟩;yellow|زرد|🟨;black|سیاه|⬛;white|سفید|⬜',
+s:'Hello, my name is Ali.|سلام، اسم من علی است.;What’s your name, please?|لطفاً اسمت چیست؟',
+q:'What’s your name, please?|My name’s Ali.|I’m fine.|It’s in Mehr.;Hello!|Hi!|It’s ten o’clock.|I’m a doctor.'},
+{id:'1',t:'Lesson 1: My Name',fa:'اسم من',ic:'📛',c:'#58cc02',
+v:'name|نام|📛;first name|نام کوچک|🔤;last name|نام خانوادگی|🔠;Mr.|آقای|👨;Mrs.|خانم (متأهل)|👩;Miss|خانم (مجرد)|👧;hello|سلام|👋;hi|سلام (خودمانی)|🙋;good morning|صبح بخیر|🌅;good afternoon|بعدازظهر بخیر|☀️;fine|خوب|🙂;thanks|ممنون|🙏;teacher|معلم|📚;class|کلاس|🏫;spell|هجی کردن|🔡',
+s:'My name is Ali.|اسم من علی است.;What’s your name?|اسم تو چیست؟;How are you today?|امروز حالت چطور است؟;Fine, thank you.|خوبم، ممنون.;How do you spell your last name?|نام خانوادگی‌ات را چطور هجی می‌کنی؟;Good morning, Mrs. Azari.|صبح بخیر، خانم آذری.',
+q:'What’s your name?|My name is Mina.|Fine, thanks.|I’m twelve.;How are you?|Fine, thanks.|My name is Ali.|Good morning.;Good afternoon.|Good afternoon.|Nice to meet you.|It’s in Mehr.;How do you spell your last name?|K-A-R-I-M-I.|I’m fine.|He’s a teacher.;Hi, Reza.|Hello, Kimia.|I’m 12 years old.|She’s a nurse.'},
+{id:'2',t:'Lesson 2: My Classmates',fa:'هم‌کلاسی‌های من',ic:'🧒',c:'#ff86d0',
+v:'boy|پسر|👦;girl|دختر|👧;man|مرد|👨;woman|زن|👩;friend|دوست|🤝;classmate|هم‌کلاسی|🧒;new|جدید|🆕;library|کتابخانه|📚;library card|کارت کتابخانه|💳;student|دانش‌آموز|🎒;sit down|بنشین|💺;stand up|بایست|🧍;welcome|خوش آمدی|🤗',
+s:'Who is that boy?|آن پسر کیست؟;He’s my friend Erfan.|او دوست من عرفان است.;This is my classmate Parisa.|این هم‌کلاسی من پریسا است.;Nice to meet you.|از دیدنت خوشحالم.;Nice to meet you, too.|من هم از دیدنت خوشحالم.;Welcome to our school.|به مدرسه ما خوش آمدی.',
+q:'Who is that girl?|She’s my classmate Parisa.|He’s my friend Erfan.|I’m fine.;This is my friend Parham.|Nice to meet you.|Fine, thanks.|It’s in Mehr.;Nice to meet you.|Nice to meet you, too.|Good morning.|He’s a doctor.;Welcome to our school.|Thank you.|I’m 12.|Her name is Ali.;Sorry, what’s your last name again?|Behparvar. B-E-H-P-A-R-V-A-R.|I’m fine.|Nice to meet you.'},
+{id:'3',t:'Lesson 3: My Age',fa:'سن من',ic:'🎂',c:'#1cb0f6',
+v:'age|سن|🎂;birthday|تولد|🎉;month|ماه|📅;year|سال|🗓️;date|تاریخ|📆;twelve|دوازده|🔢;thirteen|سیزده|🔢;thirty|سی|🔢;twenty|بیست|🔢;really|واقعاً؟|😮;Saturday|شنبه|📅;Sunday|یکشنبه|📅;Monday|دوشنبه|📅;Tuesday|سه‌شنبه|📅;Wednesday|چهارشنبه|📅;Thursday|پنجشنبه|📅;Friday|جمعه|📅;January|ژانویه|❄️;May|مه|🌸;October|اکتبر|🍂',
+s:'How old are you?|چند سالته؟;I’m twelve years old.|من دوازده ساله‌ام.;When’s your birthday?|تولدت کی است؟;It’s in Bahman.|در بهمن است.;Happy birthday!|تولدت مبارک!;He’s thirteen.|او سیزده ساله است.',
+q:'How old are you?|I’m 12 years old.|It’s in Mehr.|He’s a doctor.;When’s your birthday?|It’s in Bahman.|I’m 12.|Fine, thanks.;Happy birthday!|Thank you.|Good morning.|I’m 12.;It’s my birthday today.|Really? Happy birthday!|My name is Ali.|He’s my uncle.'},
+{id:'4',t:'Lesson 4: My Family',fa:'خانواده من',ic:'👪',c:'#c9a46c',
+v:'family|خانواده|👪;mother|مادر|👩;father|پدر|👨;sister|خواهر|👧;brother|برادر|👦;uncle|عمو / دایی|🧔;aunt|عمه / خاله|👩;grandfather|پدربزرگ|👴;grandmother|مادربزرگ|👵;job|شغل|💼;mechanic|مکانیک|🔧;doctor|دکتر|🩺;nurse|پرستار|💉;housewife|خانه‌دار|🏠;dentist|دندانپزشک|🦷;pilot|خلبان|✈️;driver|راننده|🚚;shopkeeper|مغازه‌دار|🏪;baker|نانوا|🍞;farmer|کشاورز|🌾;engineer|مهندس|👷',
+s:'How old is your father?|پدرت چند سال دارد؟;He’s thirty-eight years old.|او سی و هشت ساله است.;What’s your father’s job?|شغل پدرت چیست؟;He’s a mechanic.|او مکانیک است.;She is a housewife.|او خانه‌دار است.;My mother is a nurse.|مادرم پرستار است.',
+q:'How old is your mother?|She’s 35 years old.|He’s a mechanic.|It’s in Mehr.;What’s your father’s job?|He’s a mechanic.|She’s 35.|He’s my uncle.;What is her job?|She’s a dentist.|He’s 45 years old.|I’m fine.;Is that your father?|Yes, he is.|Yes, I am.|No, she is.'},
+{id:'5',t:'Lesson 5: My Appearance',fa:'ظاهر من',ic:'🧥',c:'#ffc800',
+v:'tall|قدبلند|📏;short|کوتاه‌قد|🤏;young|جوان|🧑;old|پیر|👴;suit|کت و شلوار|🤵;shirt|پیراهن|👔;jacket|کاپشن / ژاکت|🧥;trousers|شلوار|👖;manteau|مانتو|🧥;scarf|روسری|🧕;chador|چادر|🧕;shoes|کفش|👞;gloves|دستکش|🧤;wear|پوشیدن|👕;gray|خاکستری|🔘;orange|نارنجی|🟧;pink|صورتی|🌸;brown|قهوه‌ای|🟫;sandals|صندل|🩴;socks|جوراب|🧦',
+s:'He’s the tall man.|او مرد قدبلند است.;He’s wearing a gray suit.|او کت و شلوار خاکستری پوشیده است.;She’s wearing white shoes.|او کفش سفید پوشیده است.;Which one is Ladan?|لادن کدام است؟;Who is Mr. Davari?|آقای داوری کیست؟;She’s the young girl.|او دختر جوان است.',
+q:'Who is Mr. Davari?|He’s the tall man.|She’s the old woman.|I’m wearing a suit.;Which one is Ladan?|She’s wearing white shoes.|He’s a doctor.|It’s in Mehr.;What’s he wearing?|He’s wearing a gray suit.|He’s in the kitchen.|He’s 38 years old.'},
+{id:'6',t:'Lesson 6: My House',fa:'خانه من',ic:'🏠',c:'#b07cc6',
+v:'house|خانه|🏠;room|اتاق|🚪;bedroom|اتاق خواب|🛏️;kitchen|آشپزخانه|🍳;living room|اتاق نشیمن|🛋️;bathroom|حمام|🚿;garage|پارکینگ|🚗;office|دفتر کار|🏢;lunch|ناهار|🍽️;hand|دست|✋;cook|آشپزی کردن|🍲;wash|شستن|🧼;watch|تماشا کردن|📺;play|بازی کردن|⚽;read|خواندن|📖;study|درس خواندن|✍️;work|کار کردن|🛠️;fix|تعمیر کردن|🔧;come|آمدن|🚶',
+s:'Where are you?|کجایی؟;I’m in the kitchen.|من در آشپزخانه‌ام.;Where’s Dad?|بابا کجاست؟;He’s in the garage.|او در پارکینگ است.;She’s reading a book.|او کتاب می‌خواند.;They’re playing football.|آنها فوتبال بازی می‌کنند.;He’s fixing the car.|او ماشین را تعمیر می‌کند.',
+q:'Where are you?|I’m in the kitchen.|I’m cooking.|It’s in Mehr.;What are you doing?|I’m cooking.|I’m in the garage.|I’m fine.;Where is she?|She is in her office.|She’s reading a book.|He’s 38.;What is he doing?|He’s watching TV.|He’s in the garage.|He’s a driver.;Is he in the garage?|Yes, he is.|Yes, I am.|No, she isn’t.'},
+{id:'7',t:'Lesson 7: My Address',fa:'آدرس من',ic:'📍',c:'#49c0c9',
+v:'address|آدرس|📍;home|خانه|🏡;street|خیابان|🛣️;telephone|تلفن|☎️;number|شماره|🔢;mobile phone|تلفن همراه|📱;call|تماس گرفتن|📞;go|رفتن|🚶;live|زندگی کردن|🏘️;visit|دیدن کردن|🤝;time|ساعت / زمان|⏰;o’clock|سر ساعت|🕐;morning|صبح|🌅;afternoon|بعدازظهر|🌞;evening|عصر|🌇;e-mail|ایمیل|📧',
+s:'What’s your address?|آدرست چیست؟;What’s your telephone number?|شماره تلفنت چیست؟;What time is it?|ساعت چند است؟;It’s ten o’clock.|ساعت ده است.;I’m not sure.|مطمئن نیستم.;Call me before you go.|قبل از رفتن به من زنگ بزن.',
+q:'What’s your address?|5 Azadi Street.|433-7891.|It’s ten o’clock.;What’s your telephone number?|433-7891.|5 Azadi Street.|I’m hungry.;What time is it?|It’s ten o’clock.|It’s in Mehr.|It’s 433-7891.;What time are you going?|Around 5 in the afternoon.|5 Azadi Street.|I’m a doctor.;Are you coming with me?|I’m not sure I can, but I’ll try.|It’s in Mehr.|My name is Ali.'},
+{id:'8',t:'Lesson 8: My Favorite Food',fa:'غذای مورد علاقه من',ic:'🍰',c:'#ff9a76',
+v:'food|غذا|🍽️;drink|نوشیدنی|🥤;hungry|گرسنه|😋;thirsty|تشنه|🥵;favorite|مورد علاقه|⭐;bread|نان|🍞;rice|برنج|🍚;kebab|کباب|🍢;chicken|مرغ|🍗;salad|سالاد|🥗;fruit|میوه|🍎;juice|آبمیوه|🧃;orange|پرتقال|🍊;dates|خرما|🌴;cake|کیک|🍰;milk|شیر|🥛;tea|چای|🍵;water|آب|💧;jelly|ژله|🍮;quince|به|🍐;coconut|نارگیل|🥥;zucchini|کدو|🥒;enough|کافی|✅',
+s:'I’m hungry.|من گرسنه‌ام.;What’s your favorite food?|غذای مورد علاقه‌ات چیست؟;Let’s have something to drink.|بیا چیزی بنوشیم.;How about some cake and milk?|کیک و شیر چطور است؟;I’d like some tea.|من کمی چای می‌خواهم.;Sounds good!|عالیه!',
+q:'What’s your favorite food?|Rice and kebab.|Orange juice.|It’s 5 o’clock.;What’s your favorite drink?|Orange juice.|Rice and kebab.|I’m 12.;I’m thirsty.|Let’s have something to drink.|Nice to meet you.|Good morning.;I’m hungry.|How about some cake and milk?|It’s in Mehr.|He’s a nurse.;How about some cake and milk?|Sounds good!|I’m 12.|Nice to meet you, too.'}
+];
+const P=s=>s.split(';').map(x=>x.split('|'));
+let S={xp:0,streak:0,last:'',done:{}},L={};
+try{Object.assign(S,JSON.parse(localStorage.getItem('p1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('p1',JSON.stringify(S))}catch(e){}};
+const $=document.getElementById('app');
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const nz=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim();
+const stx=q=>q.t=='ord'?q.s[0]:q.t=='qa'?q.q[0]:q.v[0];
+const sayQ=()=>say(stx(L.q[L.n]));
+
+function home(){
+ let h=`<div class="hd"><b>📘 Prospect 1</b><span>🔥 ${S.streak}</span><span>⭐ ${S.xp}</span></div><div class="main"><p class="sub">تمرین‌ها دقیقاً از لغات و جمله‌های کتاب انگلیسی هفتم هستند. هر درس را انتخاب کن.</p>`;
+ D.forEach((u,i)=>{const n=S.done[u.id]||0;
+  h+=`<button class="unit" style="--c:${u.c}" onclick="go(${i})"><span class="ic">${u.ic}</span><span class="ut"><b dir="ltr" style="text-align:start">${u.t}</b><small>${u.fa}</small></span><span class="st">${n?'★'.repeat(n)+'☆'.repeat(3-n):''}</span></button>`});
+ h+=`<button class="lnk" onclick="if(confirm_()){S={xp:0,streak:0,last:'',done:{}};save();home()}">پاک کردن پیشرفت</button></div>`;
+ $.innerHTML=h;
+}
+let rc=0;function confirm_(){rc++;if(rc<2){alert_();return false}rc=0;return true}
+function alert_(){const b=document.querySelector('.lnk');b.textContent='برای تأیید دوباره بزن';setTimeout(()=>{rc=0;if(b)b.textContent='پاک کردن پیشرفت'},3000)}
+
+function build(u){
+ const V=P(u.v),SS=P(u.s),Q=P(u.q),all=D.flatMap(d=>P(d.v));
+ const dis=(v,k)=>sh(V.filter(x=>x[k]!==v[k])).concat(sh(all.filter(x=>x[k]!==v[k]))).filter((x,i,a)=>a.findIndex(y=>y[k]===x[k])===i).slice(0,3).map(x=>x[k]);
+ const R=[];
+ sh(V).slice(0,4).forEach(v=>R.push({t:'mc',v,o:sh([v[1],...dis(v,1)]),a:v[1]}));
+ sh(V).slice(0,3).forEach(v=>R.push({t:'rev',v,o:sh([v[0],...dis(v,0)]),a:v[0]}));
+ sh(V).slice(0,2).forEach(v=>R.push({t:'type',v,a:v[0]}));
+ sh(SS).slice(0,3).forEach(s=>R.push({t:'ord',s,w:sh(s[0].split(' ')),a:s[0]}));
+ sh(Q).slice(0,3).forEach(q=>R.push({t:'qa',q,o:sh([q[1],q[2],q[3]]),a:q[1]}));
+ return sh(R);
+}
+function go(i){const q=build(D[i]);L={i,q,n:0,tot:q.length,c:0,h:5,res:'',sel:null};init();ask()}
+function init(){const q=L.q[L.n];L.sel=q&&q.t=='ord'?[]:q&&q.t=='type'?'':null}
+const rdy=q=>q.t=='type'?(L.sel||'').trim().length>0:q.t=='ord'?L.sel.length>0:L.sel!==null;
+
+function ask(){
+ const q=L.q[L.n];if(!q)return fin();
+ let b='';
+ const opts=ltr=>q.o.map((o,k)=>`<button class="opt${L.sel===k?' sel':''}${L.res&&o==q.a?' ok':''}${L.res&&L.sel===k&&o!=q.a?' bad':''}" ${L.res?'disabled':''} ${ltr?'dir="ltr"':''} onclick="pk(${k})">${o}</button>`).join('');
+ const sp=`<button class="sp" onclick="sayQ()" aria-label="گوش بده">🔊</button>`;
+ if(q.t=='mc')b=`<h2>این کلمه یعنی چه؟</h2><div class="big" dir="ltr"><span class="em">${q.v[2]}</span>${q.v[0]}${sp}</div>${opts(0)}`;
+ if(q.t=='rev')b=`<h2>معادل انگلیسی را انتخاب کن</h2><div class="big"><span class="em">${q.v[2]}</span>${q.v[1]}</div>${opts(1)}`;
+ if(q.t=='qa')b=`<h2>پاسخ مناسب را انتخاب کن</h2><div class="big" dir="ltr" style="font-size:22px">${q.q[0]}${sp}</div>${opts(1)}`;
+ if(q.t=='type')b=`<h2>به انگلیسی بنویس</h2><div class="big"><span class="em">${q.v[2]}</span>${q.v[1]}</div><input id="ti" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" ${L.res?'disabled':''} value="${L.sel}" oninput="L.sel=this.value;ck.disabled=!L.sel.trim()">`;
+ if(q.t=='ord')b=`<h2>جمله را به انگلیسی بچین</h2><div class="big" style="font-size:20px">${q.s[1]}</div><div class="ans" dir="ltr">${L.sel.map(i=>`<button class="tile" ${L.res?'disabled':''} onclick="tp(${i})">${q.w[i]}</button>`).join('')}</div><div dir="ltr">${q.w.map((w,i)=>L.sel.includes(i)?`<span class="tile ghost">${w}</span>`:`<button class="tile" ${L.res?'disabled':''} onclick="tp(${i})">${w}</button>`).join('')}</div>`;
+ const ok=L.res=='ok';
+ const ft=L.res?`<div class="ft ${L.res}"><div><b>${ok?'آفرین! 🎉':'پاسخ درست:'}</b>${ok?'':`<div dir="auto">${q.a}</div>`}</div><button class="btn ${L.res}" onclick="nx()">ادامه</button></div>`:`<div class="ft"><button id="ck" class="btn" ${rdy(q)?'':'disabled'} onclick="chk()">بررسی</button></div>`;
+ $.innerHTML=`<div class="top"><button class="x" aria-label="خروج" onclick="home()">✕</button><div class="pb"><i style="width:${L.c/L.tot*100}%"></i></div><b>❤️ ${L.h}</b></div><div class="main">${b}</div>${ft}`;
+ if(q.t=='type'&&!L.res){const t=document.getElementById('ti');t.focus()}
+}
+function pk(k){L.sel=k;ask()}
+function tp(i){const q=L.q[L.n];const j=L.sel.indexOf(i);j<0?L.sel.push(i):L.sel.splice(j,1);ask()}
+function chk(){
+ const q=L.q[L.n];
+ const ok=q.t=='type'?nz(L.sel)==nz(q.a):q.t=='ord'?L.sel.map(i=>q.w[i]).join(' ')==q.a:q.o[L.sel]==q.a;
+ L.res=ok?'ok':'bad';
+ if(ok){L.c++;if(q.t!='mc')say(stx(q))}else{L.h--;L.q.push(q)}
+ ask();
+}
+function nx(){
+ if(L.h<=0)return lose();
+ L.n++;L.res='';init();ask();
+}
+function lose(){$.innerHTML=`<div class="main ctr"><div class="em">💔</div><h2>قلب‌هایت تمام شد</h2><p class="sub">اشکالی ندارد؛ دوباره تمرین کن.</p><button class="btn" onclick="go(L.i)">تلاش دوباره</button><button class="btn bad" onclick="home()">بازگشت</button></div>`}
+function fin(){
+ const u=D[L.i],st=L.h>=5?3:L.h>=3?2:1,xp=10+L.h*2;
+ S.done[u.id]=Math.max(S.done[u.id]||0,st);S.xp+=xp;
+ const td=new Date().toDateString(),yd=new Date(Date.now()-864e5).toDateString();
+ if(S.last!=td){S.streak=S.last==yd?S.streak+1:1;S.last=td}
+ save();
+ $.innerHTML=`<div class="main ctr"><div class="em">🎉</div><h2>درس تمام شد!</h2><div class="big" style="color:var(--y)">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><p class="sub">+${xp} امتیاز ⭐ · ${S.streak} روز پیاپی 🔥</p><button class="btn" onclick="home()">ادامه</button><button class="btn bad" onclick="go(${L.i})">تمرین دوباره</button></div>`;
+}
+home();
+</script>
+</body>
+</html>
